@@ -210,37 +210,44 @@ pub fn read_event() -> Result<Keys, MError> {
     if !poll_input(20)? {
         return Ok(Keys::Escape);
     }
-    let second = read_key()?;
-    if second == 91 {
+    let mut seq = vec![key];
+    loop {
         if !poll_input(20)? {
             return Err(MError::IncompleteSeq);
         }
-        let third = read_key()?;
-        return match third {
-            65 => Ok(Keys::Up),
-            66 => Ok(Keys::Down),
-            67 => Ok(Keys::Right),
-            68 => Ok(Keys::Left),
-            72 => Ok(Keys::Home),
-            70 => Ok(Keys::End),
-            50 | 51 | 53 | 54 => {
-                if !poll_input(20)? {
-                    return Err(MError::IncompleteSeq);
-                }
-                let fourth = read_key()?;
-                if fourth != 126 {
-                    return Err(MError::UnknownSeq);
-                }
-                match third {
-                    50 => Ok(Keys::Insert),
-                    51 => Ok(Keys::Delete),
-                    53 => Ok(Keys::PageUp),
-                    54 => Ok(Keys::PageDown),
-                    _ => Err(MError::UnknownSeq),
-                }
-            }
-            _ => Err(MError::UnknownSeq),
-        };
+        let byte = read_key()?;
+        seq.push(byte);
+        if seq.len() >= 3 && (64..=126).contains(&byte){
+            break;
+        }
     }
-    Err(MError::UnknownSeq)
-}   
+    seq_match(&seq)
+}
+
+pub fn seq_match(seq: &[u8]) -> Result<Keys, MError> {
+    match seq {
+        [27, 91, 65] => Ok(Keys::Up),
+        [27, 91, 66] => Ok(Keys::Down),
+        [27, 91, 67] => Ok(Keys::Right),
+        [27, 91, 68] => Ok(Keys::Left),
+        [27, 91, 72] => Ok(Keys::Home),
+        [27, 91, 70] => Ok(Keys::End),
+        [27, 91, 50, 126] => Ok(Keys::Insert),
+        [27, 91, 51, 126] => Ok(Keys::Delete),
+        [27, 91, 53, 126] => Ok(Keys::PageUp),
+        [27, 91, 54, 126] => Ok(Keys::PageDown),
+        [27, 79, 80] => Ok(Keys::Func(1)),
+        [27, 79, 81] => Ok(Keys::Func(2)),
+        [27, 79, 82] => Ok(Keys::Func(3)),
+        [27, 79, 83] => Ok(Keys::Func(4)),
+        [27, 91, 49, 53, 126] => Ok(Keys::Func(5)),
+        [27, 91, 49, 55, 126] => Ok(Keys::Func(6)),
+        [27, 91, 49, 56, 126] => Ok(Keys::Func(7)),
+        [27, 91, 49, 57, 126] => Ok(Keys::Func(8)),
+        [27, 91, 50, 48, 126] => Ok(Keys::Func(9)),
+        [27, 91, 50, 49, 126] => Ok(Keys::Func(10)),
+        [27, 91, 50, 51, 126] => Ok(Keys::Func(11)),
+        [27, 91, 50, 52, 126] => Ok(Keys::Func(12)),
+        _ => Err(MError::UnknownSeq),
+    }
+}
