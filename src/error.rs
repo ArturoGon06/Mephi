@@ -4,6 +4,11 @@ use std::fmt;
 pub enum MError {
     Something,
     FailedTerm,
+    PollError,
+    InvalidFd,
+    Hangup,
+    IncompleteSeq,
+    UnknownSeq,
 }
 
 impl fmt::Display for MError {
@@ -11,6 +16,11 @@ impl fmt::Display for MError {
         match self {
             MError::Something => write!(f, "Something"),
             MError::FailedTerm => write!(f, "Failed to restore term"),
+            MError::PollError => write!(f, "Poll error"),
+            MError::InvalidFd => write!(f, "Invalid fd"),
+            MError::Hangup => write!(f, "Hangup"),
+            MError::IncompleteSeq => write!(f, "Incomplete sequence"),
+            MError::UnknownSeq => write!(f, "Unknown sequence"),
         }
     }
 }
