@@ -1,0 +1,16 @@
+pub(crate) const TCSANOW: i32 = 0;
+pub(crate) const ICANON: u32 = 0x0002;
+pub(crate) const ECHO: u32 = 0x0008;
+pub(crate) const POLLIN: i16 = 0x0001;
+pub(crate) const VMIN: usize = 6;
+pub(crate) const VTIME: usize = 5;
+pub(crate) const POLLERR: i16 = 0x008;
+pub(crate) const POLLHUP: i16 = 0x010;
+pub(crate) const POLLNVAL: i16 = 0x020;
+pub(crate) const TIOCGWINSZ: usize = 0x5413;
+pub(crate) const IXON: u32 = 0o2000;
+pub(crate) const ESC_WAIT_MS: i32 = 20;
+pub(crate) const MAX_SEQUENCE: usize = 64;
+pub(crate) const RESIZE_INTERVAL_MS: i32 = 50;
+pub(crate) const MOUSE_ON: &[u8] = b"\x1b[?1003h\x1b[?1006h";
+pub(crate) const MOUSE_OFF: &[u8] = b"\x1b[?1003l\x1b[?1006l";

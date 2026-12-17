@@ -1,5 +1,7 @@
+//! Terminal and decoding errors.
 use std::fmt;
 
+/// Input, terminal configuration or sequence decoding failure.
 #[derive(Debug, PartialEq)]
 pub enum MError {
     Something,
@@ -14,7 +16,7 @@ pub enum MError {
 impl fmt::Display for MError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            MError::Something => write!(f, "Something"),
+            MError::Something => write!(f, "Terminal operation failed or unsupported input"),
             MError::FailedTerm => write!(f, "Failed to restore term"),
             MError::PollError => write!(f, "Poll error"),
             MError::InvalidFd => write!(f, "Invalid fd"),
